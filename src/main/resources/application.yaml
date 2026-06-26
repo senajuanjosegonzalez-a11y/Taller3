@@ -1,0 +1,25 @@
+# Configuración global de Spring Boot. YAML usa indentación (2 espacios) para anidar.
+# Se divide en secciones: spring (para app), logging (para logs).
+
+spring: # Sección principal de Spring
+  datasource: # Configuración de la fuente de datos (BD)
+    url: jdbc:mysql://localhost:3306/Cursos_Virtuales?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true  # URL JDBC: host:puerto/bd + params (sin SSL para dev, UTC para timezone, allowPublic para conexiones)
+    driver-class-name: com.mysql.cj.jdbc.Driver  # Driver específico de MySQL 8.x (cj para nueva versión)
+    username: root  # Usuario de MySQL (cámbialo por seguridad en prod)
+    password: # Contraseña (nunca commitees esto en Git; usa variables de entorno)
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect  # Dialecto para MySQL: traduce SQL a sintaxis MySQL
+    hibernate:
+      ddl-auto: update  # Auto-actualiza el esquema de la BD según las entidades (útil en desarrollo, cuidado en producción)
+    show-sql: true  # Muestra las consultas SQL generadas por Hibernate en la
+    properties:
+      hibernate:
+        format_sql: true  # Formatea las consultas SQL para mejor legibilidad en los logs
+        
+# Configuración de logging (logs en consola)
+logging: # Sección de logs
+  level: # Niveles por paquete/clase
+    org.springframework.web: DEBUG  # Logs detallados para web (requests HTTP)
+    org.hibernate.SQL: DEBUG  # Muestra queries SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # Muestra valores bound en queries (e.g., ? = 'Juan')
